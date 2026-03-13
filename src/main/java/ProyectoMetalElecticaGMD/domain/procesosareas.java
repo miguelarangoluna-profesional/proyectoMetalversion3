@@ -18,7 +18,7 @@ public enum procesosareas {
     PRIMERCAPA(7,"ÁREA de primer capa"),
     SEGUNCAPA(8,"ÁREA de segunda capa");
     
-    
+    //este es un comentario
     
     private final String areaproceso;
     
