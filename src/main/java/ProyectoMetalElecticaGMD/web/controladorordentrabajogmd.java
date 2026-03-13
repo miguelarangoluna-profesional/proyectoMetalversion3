@@ -267,7 +267,7 @@ public class controladorordentrabajogmd {
                                 a -> (String) a[30], // proceso
                                 Collectors.toList()
                         )
-                ));
+                ));  
         agrupado.forEach(((nombre, valor)
                 -> {
             System.out.println("Nombre: " + nombre + " - Valor:" + valor);
