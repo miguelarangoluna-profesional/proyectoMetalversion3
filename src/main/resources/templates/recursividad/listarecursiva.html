@@ -1,0 +1,58 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>listarecusiva</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <h1>Lista de recursiva</h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+        <a th:href="@{/agregarordentrabajo}" th:text="${'Agregar orden trabajo'}"></a>
+        <th:block th:if="${listacliente != null}">
+            <ul th:each="ot : ${listot}">
+                <h5 th:text="|Orden trabajo: ${ot.codigoordentrabajo} <-> 
+                    Nombre empresa: ${ot.cliente.rfc} <-> 
+                   Dirección: ${ot.cliente.direccion} <-> 
+                   Celular: ${ot.cliente.celular} <-> 
+                   Área o proceso: ${ot.proceso} <->
+                   Cantidad a realizar: ${ot.cantidad} <->
+                   Partida: ${ot.partida}">
+                </h5>
+            </ul>
+        </th:block>           
+        <div th:if="${lista1 != null and !lista1.empty}">
+                <h2>Lista detalle Orden trabajo</h2>
+                <table border="1">  
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Elemento </th>
+                            <th>Cantidad base</th>
+                            <th>Total</th>
+                            <th>Número parte</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="lista, contador : ${lista1}">
+                            <td th:text="${contador.count}"></td>
+                            <td th:text="|${lista.nombrebom} |"></td>
+                            <td th:text="|${lista.cantidadbom} |"></td>
+                            <td th:text="|${lista.cantidadordentrabajodetalle} |"></td>
+                            <td th:text="|${lista.item.codigo}|"></td>
+                           <!-- <td>
+                                <a th:href="@{'/editarordentrabajo/'}">Editar</a>
+                                <a th:href="@{/eliminarordentrabajo}"
+                                   >Eliminar</a>
+                                <a th:href="@{'/detalle/' + ${lista}}">Detalle</a>
+                            </td>-->
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${lista1 == null or lista1.empty}">
+                <p>La lista se encuentra vacía</p>
+            </div>
+    </body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Lista Gabinetes</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+    <link rel="stylesheet" th:href="@{/css/estilogabinete.css}"/>
+    <th:block>
+        <link th:insert="~{principal/plantillapagina::logoempresa}"/>
+    </th:block>
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <!-- Imagen superior -->
+    <div class="text-center mb-4">
+        <img th:src="@{/imagenes/gabinete.jpeg}"
+             class="img-fluid header-img"
+             alt="Gabinetes industriales">
+    </div>
+
+    <div class="card-custom">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">Listado de Gabinetes</h2>
+            <div>
+                <a th:href="@{/}" class="btn btn-light btn-custom me-2">
+                    ← Principal
+                </a>
+                <a th:href="@{/agregartestelemento}" 
+                   class="btn btn-success btn-custom">
+                    + Agregar Gabinete
+                </a>
+            </div>
+        </div>
+
+        <!-- Tabla -->
+        <div th:if="${listarelaciongabinetelemento != null and !listarelaciongabinetelemento.empty}">
+            <div class="table-responsive">
+                <table class="table table-dark table-hover align-middle text-center">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Número Parte</th>
+                            <th>Descripción</th>
+                            <th>Fecha Creación</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="listpieza, contador : ${listarelaciongabinetelemento}">
+                            <td th:text="${contador.count}"></td>
+                            <td th:text="${listpieza?.planogabinete}"></td>
+                            <td th:text="${listpieza?.colortextura}"></td>
+                            <td th:text="${listpieza?.fechacreacion}"></td>
+                            <td>
+                                <a th:href="@{'/detallegabinete/' + ${listpieza.codigogabinete}}"
+                                   class="btn btn-info btn-sm btn-custom">
+                                    Ver Detalle
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Mensaje si vacío -->
+        <div th:if="${listarelaciongabinetelemento == null or listarelaciongabinetelemento.empty}" 
+             class="alert alert-warning text-dark mt-3">
+            ⚠ No existen gabinetes registrados.
+        </div>
+
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

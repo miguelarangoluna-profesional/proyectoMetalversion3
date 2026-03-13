@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head>
+    <title>Gestión de Elementos</title>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #141E30, #243B55);
+            color: white;
+        }
+
+        .card-custom {
+            background: rgba(255,255,255,0.08);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        .form-control, .form-select {
+            background-color: rgba(255,255,255,0.1);
+            border: none;
+            color: white;
+        }
+
+        .form-control::placeholder {
+            color: rgba(255,255,255,0.6);
+        }
+
+        .table {
+            color: white;
+        }
+
+        .table thead {
+            background-color: rgba(255,255,255,0.1);
+        }
+
+        .btn-custom {
+            border-radius: 25px;
+            font-weight: 500;
+        }
+
+        .error-text {
+            color: #ff6b6b;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mt-4">
+        <h2 class="fw-bold">Gestión de Elementos</h2>
+        <a th:href="@{/}" class="btn btn-light btn-custom">
+            ← Principal
+        </a>
+    </div>
+
+    <!-- FORMULARIO ELEMENTO -->
+    <div class="card-custom">
+
+        <h5 class="mb-4">Registrar Elemento</h5>
+
+        <form th:action="@{/guardarelemento}"
+              th:object="${elemento}"
+              method="post">
+
+            <input type="hidden"
+                   th:if="*{codigoelemento != null}"
+                   th:field="*{codigoelemento}" />
+
+            <div class="mb-3">
+                <label class="form-label">Número Parte</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{numeropartelemento}" />
+                <span class="error-text"
+                      th:if="${#fields.hasErrors('numeropartelemento')}"
+                      th:errors="*{numeropartelemento}"></span>
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Descripción</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{descripcion}" />
+                <span class="error-text"
+                      th:if="${#fields.hasErrors('descripcion')}"
+                      th:errors="*{descripcion}"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Unidad de medida</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{unidadmedida}" />
+                <span class="error-text"
+                      th:if="${#fields.hasErrors('unidadmedida')}"
+                      th:errors="*{unidadmedida}"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Medida</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{medida}" />
+                <span class="error-text"
+                      th:if="${#fields.hasErrors('medida')}"
+                      th:errors="*{medida}"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label class="form-label">Material</label>
+                <input type="text"
+                       class="form-control"
+                       th:field="*{material}" />
+                <span class="error-text"
+                      th:if="${#fields.hasErrors('material')}"
+                      th:errors="*{material}"></span>
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success btn-custom">
+                Guardar Elemento
+            </button>
+        </form>
+
+        <div th:if="${error}" class="alert alert-danger mt-3">
+            <span th:text="${error}"></span>
+        </div>
+
+    </div>
+
+    <!-- CARRITO DE PIEZAS -->
+    <th:block th:if="${listapiezas != null}">
+
+        <div class="card-custom">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Carrito de Piezas</h5>
+                <a th:href="@{/limpiarcarritopiezas}"
+                   class="btn btn-warning btn-sm btn-custom">
+                    Limpiar Carrito
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle text-center">
+
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>N° Parte</th>
+                        <th>Descripción</th>
+                        <th>Cantidad</th>
+                        <th>U.M</th>
+                        <th>Material</th>
+                        <th>Medida</th>
+                        <th>Procesos</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+
+                    <tbody>
+                    <tr th:each="listpieza, contador : ${listapiezas}">
+                        <td th:text="${contador.index + 1}"></td>
+                        <td th:text="${listpieza.codigo}"></td>
+                        <td th:text="${listpieza.descripcion}"></td>
+                        <td th:text="${listpieza.cantidad}"></td>
+                        <td th:text="${listpieza.unidadmedida}"></td>
+                        <td th:text="${listpieza.material}"></td>
+                        <td th:text="${listpieza.medida}"></td>
+                        <td>
+                            <span class="badge bg-info text-dark"
+                                  th:text="${listpieza.procesos}"></span>
+                        </td>
+                        <td>
+                            <a th:href="@{'/editarseleccion/' + ${contador.index}}"
+                               class="btn btn-sm btn-primary btn-custom">
+                                Editar
+                            </a>
+                            <a th:href="@{/eliminarseleccion(codigo=${contador.index})}"
+                               class="btn btn-sm btn-danger btn-custom">
+                                Eliminar
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+
+        <!-- FORMULARIO FINAL GABINETE -->
+        <div class="card-custom">
+
+            <h5 class="mb-4">Datos del Gabinete</h5>
+
+            <form th:action="@{/guardarelementodetalle}"
+                  th:object="${gabinete}"
+                  method="post">
+
+                <input type="hidden"
+                       th:if="*{codigogabinete != null}"
+                       th:field="*{codigogabinete}" />
+
+                <div class="mb-3">
+                    <label class="form-label">Color / Textura</label>
+                    <input type="text"
+                           class="form-control"
+                           th:field="*{colortextura}" />
+                    <span class="error-text"
+                          th:if="${#fields.hasErrors('colortextura')}"
+                          th:errors="*{colortextura}"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Plano Gabinete</label>
+                    <input type="text"
+                           class="form-control"
+                           name="planogabinete"/>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fecha Creación</label>
+                    <input type="date"
+                           class="form-control"
+                           th:field="*{fechacreacion}" />
+                    <span class="error-text"
+                          th:if="${#fields.hasErrors('fechacreacion')}"
+                          th:errors="*{fechacreacion}"></span>
+                </div>
+
+                <button type="submit"
+                        class="btn btn-success btn-custom">
+                    Guardar Elementos y Gabinete
+                </button>
+
+            </form>
+
+        </div>
+
+    </th:block>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

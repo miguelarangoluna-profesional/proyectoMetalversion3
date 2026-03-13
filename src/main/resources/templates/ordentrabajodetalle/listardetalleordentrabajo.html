@@ -1,0 +1,50 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Detalle orden trabajo</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <th:block>
+            <link th:insert="~{principal/plantillapagina::logoempresa}"/>
+        </th:block>
+    </head>
+    <body>
+        <h1>Lista detalle orden de trabajo </h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+        <a th:href="@{/agregarordentrabajodetalle}" th:text="${'Agregar detalle a orden trabajo'}"></a>
+        <a th:href="@{/listadetallordentrabajo}" th:text="${'Ir a la lista'}"></a>
+        <div th:if="${listadetalleordentrabajo != null and !listadetalleordentrabajo.empty}">
+            <h2>Lista de Orden trabajo detalle</h2>
+            <table border="1">  
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Codigo Orden trabajo</th>
+                        <th>Cliente</th>
+                        <th>Elementos</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="listot, contador : ${listadetalleordentrabajo}">
+                        <td th:text="${contador.count}"></td>
+                        <td th:text="|Codigo ordentrabajodetalle: ${listot?.codigoordentrabajodetalle}|"></td>
+                        <td th:text="|${listot.ordentrabajo.cliente.nombreestablecimiento} codigo cliente:${listot?.ordentrabajo?.cliente?.codigocliente} |"></td>
+                        <td th:text="|El elemento es: ${listot?.item?.descripcion}|"></td>
+                        <td>
+                            <a th:href="@{'/consultaprueba/'+${listot.codigoordentrabajodetalle}}" th:text="${'Consulta prueba'}"></a>
+                            <!--<a th:href="@{'/verlistado/'+${listot.codigoordentrabajodetalle}}" th:text="${'Ir al listado del bom'}"></a>-->
+                            <!--<a th:href="@{'/editarordentrabajo/' + ${listot?.ordentrabajo?.cliente?.rfc}}">Editar</a>
+                            <a th:href="@{/eliminarordentrabajo(codigocliente=${listot?.ordentrabajo?.cliente?.codigocliente})}"
+                               >Eliminar</a>-->
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div th:if="${listadetalleordentrabajo == null or listadetalleordentrabajo.empty}">
+            <p>La lista se encuentra vacía</p>
+        </div>
+    </body>
+</html>

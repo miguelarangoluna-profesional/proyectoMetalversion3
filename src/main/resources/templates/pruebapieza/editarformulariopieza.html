@@ -1,0 +1,50 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Formulario elemento pieza</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <h1>Formulario elemento pieza</h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+
+        <form th:action="@{'/guardamodificacionelementoprueba/'+${indexseleccion}}" class="formulario" th:object="${entidadrelacionelementogabinete}" method="post">
+            <p th:text="|Número de plano es: *{elemento.numeropartelemento} y la descripcion es: *{elemento.descripcion}|"></p>
+            <div class="etiquetas">
+                <input type="hidden" id="codigo" name="elemento.numeropartelemento" th:field="*{elemento.numeropartelemento}" />
+            </div>
+            <div class="etiquetas">
+                <input type="hidden" id="descripcion" name="elemento.descripcion" th:field="*{elemento.descripcion}" />
+            </div>
+            <div class="etiquetas">
+                <label for="">Cantida</label>
+                <input type="number" id="cantidad" name="cantidad" th:field="*{cantidad}" />
+                <span th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+            </div>
+
+            <div class="etiquetas">
+                <input type="hidden" class="form-control" th:field="*{elemento.unidadmedida}"/>
+            </div>
+
+            <div class="etiquetas">
+                <input type="hidden" class="form-control" th:field="*{elemento.material}"/>
+            </div>
+
+            <div class="etiquetas">
+                <input type="hidden" class="form-control" th:field="*{elemento.medida}"/>
+            </div>
+
+
+            <div class="etiquetas">
+                <th:block th:each="areas : ${listprocesos}">
+                    <input th:attr="type='checkbox', name='procesos', value=${areas}" th:text="${areas}"/>
+                </th:block>
+            </div>
+            <div class="boton">
+                <input type="submit" value="Editar elementos seleccionados"/>
+            </div>
+        </form>
+    </body>
+</html>

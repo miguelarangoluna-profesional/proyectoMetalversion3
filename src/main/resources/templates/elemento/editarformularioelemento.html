@@ -1,0 +1,92 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Formulario elemento</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <h1>Formulario elemento</h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+
+        <form th:action="@{'/guardamodificacionpieza/'+${indexseleccion}}" class="formulario" th:object="${item}" method="post">
+            <div class="etiquetas">
+                <input type="hidden" th:if="*{codigoitem != null}" th:field="*{codigoitem}"/>
+                <label for="">Número parte </label>
+                <input type="text" id="codigo" name="codigo" th:field="*{codigo}" />
+                <span th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></span>
+            </div>
+            <div class="etiquetas">
+                <label for="">Descripcion</label>
+                <input type="text" id="descripcion" name="descripcion" th:field="*{descripcion}" />
+                <span th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}"></span>
+            </div>
+            <div class="etiquetas">
+                <label for="">Cantida</label>
+                <input type="number" id="cantidad" name="cantidad" th:field="*{cantidad}" />
+                <span th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+            </div>
+            <div class="etiquetas">
+                <label for="">Unidad de medida</label>
+                <input type="text" id="unidadmedida" name="unidadmedida" th:field="*{unidadmedida}" />
+                <span th:if="${#fields.hasErrors('unidadmedida')}" th:errors="*{unidadmedida}"></span>
+            </div>
+            <div class="etiquetas">
+                <label for="">Material</label>
+                <input type="text" id="material" name="material" th:field="*{material}" />
+                <span th:if="${#fields.hasErrors('material')}" th:errors="*{material}"></span>
+            </div>
+            <div class="etiquetas">
+                <label for="">Medida</label>
+                <input type="text" id="medida" name="medida" th:field="*{medida}" />
+                <span th:if="${#fields.hasErrors('medida')}" th:errors="*{medida}"></span>
+            </div>
+            <div class="etiquetas">
+                <th:block th:each="areas : ${listprocesos}">
+                    <input th:attr="type='checkbox', name='procesos', value=${areas}" th:text="${areas}"/>
+                </th:block>
+            </div>
+            <div class="boton">
+                <input type="submit" value="Editar seleccion"/>
+            </div>     
+        </form>
+        <th:block th:if="${listapiezas != null}">
+            <a th:href="@{/limpiarcarritopiezas}" th:text="${'Limpiar carrito de piezas'}"></a>
+            <div>
+                <table border="1">  
+                    <thead>
+                        <tr>
+                            <!--<th>Ítem</th>-->
+                            <th>Número parte</th>
+                            <th>Descripcion</th>
+                            <th>Cantidad</th>
+                            <th>U.M</th>
+                            <th>Material</th>
+                            <th>Medida</th>
+                            <th>Procesos</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="listpieza, contador : ${listapiezas}">
+                            <!--<td th:text="${contador.index}"></td>-->
+                            <td th:text="${listpieza.codigo}"></td> <!-- <td th:text="${listpieza.codigo}"></td>-->
+                            <td th:text="${listpieza.descripcion}"></td> <!--<td th:text="${listpieza.descripcion}"></td>-->
+                            <td th:text="${listpieza.cantidad}"></td> <!--  <td th:text="${listpieza.cantidad}"></td>-->
+                            <td th:text="${listpieza.unidadmedida}"></td> <!-- <td th:text="${listpieza.unidadmedida}"></td>-->
+                            <td th:text="${listpieza.material}"></td> <!--<td th:text="${listpieza.material}"></td> -->
+                            <td th:text="${listpieza.medida}"></td> <!-- <td th:text="${listpieza.medida}"></td>-->
+                            <td th:text="${listpieza.procesos}"></td> <!-- <td th:text="${listpieza.procesos}"></td>-->
+                            <td>
+                                <a th:href="@{'/editarseleccion/' + ${contador.index}}">Editar</a>
+                                <a th:href="@{/eliminarseleccion(codigo=${contador.index})}"
+                                   >Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </th:block>
+    </body>
+</html>

@@ -1,0 +1,44 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Orden trabajo</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <h1>Lista de ordenes de trabajo GMD </h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a><br/><!-- comment -->
+        <a th:href="@{/agregarordentrabajogmd}" th:text="${'Agregar orden trabajo GMD'}"></a>
+        <div th:if="${listarordentrabajogmd != null and !listarordentrabajogmd.empty}">
+                <h2>Lista de Orden trabajo</h2>
+                <table border="1">  
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Orden interna</th>
+                            <th>Cliente</th>
+                            <th>Gabinete</th>
+                            <th>Color textura</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="listot, contador : ${listarordentrabajogmd}">
+                            <td th:text="${contador.count}"></td>
+                            <td th:text="|${listot.ordentrabajointerno}|"></td>
+                            <td th:text="|${listot.cliente.nombreestablecimiento}|"></td>
+                            <td th:text="|${listot?.gabinete?.planogabinete}|"></td>
+                            <td th:text="|${listot?.colortextura}|"></td>
+                            <td>
+                                <a th:href="@{'/verdetalleotgmd/'+${listot.codigoordentrabajogmd}}" th:text="${'Detalle OT interna'}"></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div th:if="${listarordentrabajogmd == null or listarordentrabajogmd.empty}">
+                <p>La lista se encuentra vacía</p>
+            </div>
+    </body>
+</html>

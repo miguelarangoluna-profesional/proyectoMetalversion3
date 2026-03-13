@@ -1,0 +1,45 @@
+<html xmlns="http://www.w3.org/1999/xhtml" 
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Detalle de consulta gabinete prueba</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+
+        <h1>Listados detallado del proceso modificado </h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+        <div th:if="${listadetalle != null and !listadetalle.empty}">
+            <p th:text="|El plano|"></p>
+            <h2>Lista de gabinetes</h2>
+            <div th:fragment="tablapiezas">
+                <div>
+                    <table border="1">  
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th>Cantidad</th>
+                                <th>Plano elemento</th>
+                                <th>Descripcion</th>
+                                <th>Área</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="listpieza, contador : ${listadetalle}">
+                                <td th:text="${contador.count}"></td>
+                                <td th:text="${listpieza.cantidad}"></td> <!--  -->
+                                <td th:text="${listpieza?.elemento?.numeropartelemento}"></td> <!--  -->
+                                <td th:text="${listpieza?.elemento?.descripcion}"></td> <!--  -->
+                                <!--<th:block th:each="area : ${listpieza.proceso}">-->
+                                <td th:text="${area}"></td>
+                                <!--  </th:block>-->
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div th:if="${listadetalle == null or listadetalle.empty}"> <p>La lista se encuentra vacía</p></div>
+        </div>
+    </body>
+</html>

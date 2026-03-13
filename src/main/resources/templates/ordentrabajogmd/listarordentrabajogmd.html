@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+    <head>
+        <title>Órdenes de Trabajo GMD</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+        <!-- Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+        <!-- Google Font -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"/>
+        <th:block>
+            <link th:insert="~{principal/plantillapagina::logoempresa}"/>
+        </th:block>
+        <style>
+            body {
+                font-family: 'Poppins', sans-serif;
+                background: linear-gradient(135deg, #141E30, #243B55);
+                color: white;
+            }
+
+            .card-custom {
+                background: rgba(255,255,255,0.08);
+                border-radius: 20px;
+                backdrop-filter: blur(10px);
+                padding: 30px;
+                margin-top: 30px;
+            }
+
+            .table {
+                color: white;
+            }
+
+            .table thead {
+                background-color: rgba(255,255,255,0.1);
+            }
+
+            .btn-custom {
+                border-radius: 25px;
+                font-weight: 500;
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <!-- Header -->
+            <div class="d-flex justify-content-between align-items-center mt-4">
+                <h2 class="fw-bold">Órdenes de Trabajo GMD</h2>
+                <div>
+                    <a th:href="@{/}" class="btn btn-light btn-custom me-2">
+                        ← Principal
+                    </a>
+                    <a th:href="@{/agregarordentrabajogmd}" 
+                       class="btn btn-success btn-custom"
+                       sec:authorize="hasRole('ROLE_administrador')">
+                        + Nueva OT GMD
+                    </a>
+                </div>
+            </div>
+
+            <!-- TABLA -->
+            <div class="card-custom mt-4"
+                 th:if="${listarordentrabajogmd != null and !listarordentrabajogmd.empty}">
+
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center">
+
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Orden Interna</th>
+                                <th>Cliente</th>
+                                <th>Plano Gabinete</th>
+                                <th>Color / Textura</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="listot, contador : ${listarordentrabajogmd}">
+                                <td th:text="${contador.count}"></td>
+
+                                <td th:text="${listot.ordentrabajointerno}"></td>
+
+                                <td th:text="${listot?.cliente?.nombreestablecimiento}"></td>
+
+                                <td th:text="${listot?.gabinete?.planogabinete}"></td>
+
+                                <td th:text="${listot.colortextura}"></td>
+
+                                <td>
+                                    <a th:href="@{'/verdetalleotgmd/' + ${listot.codigoordentrabajogmd}}"
+                                       class="btn btn-info btn-sm btn-custom">
+                                        Ver Detalle
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- SIN DATOS -->
+            <div class="card-custom text-center mt-4"
+                 th:if="${listarordentrabajogmd == null or listarordentrabajogmd.empty}">
+                <p class="mb-0">No existen órdenes de trabajo GMD registradas.</p>
+            </div>
+
+        </div>
+
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    </body>
+</html>

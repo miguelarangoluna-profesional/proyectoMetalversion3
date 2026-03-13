@@ -1,0 +1,31 @@
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+}
+
+.card-custom {
+    background: rgba(255,255,255,0.08);
+    border-radius: 20px;
+    backdrop-filter: blur(8px);
+    padding: 25px;
+}
+
+.table thead {
+    background-color: rgba(0,0,0,0.5);
+}
+
+.table tbody tr:hover {
+    background-color: rgba(255,255,255,0.1);
+}
+
+.btn-custom {
+    border-radius: 30px;
+}
+
+.header-img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 20px;
+}

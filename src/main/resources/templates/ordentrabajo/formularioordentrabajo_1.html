@@ -1,0 +1,55 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head>
+        <title>Formulario Item</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    </head>
+    <body>
+        <h1>Formulario orden trabajo</h1>
+        <a th:href="@{/}" th:text="${'Ir al principal'}"></a>
+
+        <form th:action="@{/guardarordentrabajo}" class="formulario" method="post" th:object="${ordentrabajo}">
+            <select name="cliente">
+                <option>Seleccione cliente</option>
+                <option th:each="listcliente :${listacliente}"
+                        th:text="${listcliente.nombreestablecimiento}"
+                        th:value="${listcliente.codigocliente}"></option>
+            </select><br/>
+            <select name="gabinete">
+                <option>Seleccione elemento</option>
+                <option th:each="listgabi :${listagabinete}"
+                        th:text="|${listgabi.tipo} -->> ${listgabi.descripcion}|"
+                        th:value="${listgabi.codigoitem}"></option>
+            </select>
+            <br/>
+            <div>
+                <label>Descripcion orden de trabajo</label>
+                <input type="text" name="descripcionot" th:fiel="*{descripcionot}"/>
+                <span th:if="${#fields.hasErrors('descripcionot')}" th:errors="*{descripcionot}"></span>
+            </div> 
+            <br/>
+            <div>
+                <label>Partida</label>
+                <input type="text" name="partida" th:fiel="*{partida}"/>
+                <span th:if="${#fields.hasErrors('partida')}" th:errors="*{partida}"></span>
+            </div> 
+            <br/>
+            <div>
+                <label>Cantidad</label>
+                <input type="text" name="cantidad" th:fiel="*{cantidad}"/>
+                <span th:if="${#fields.hasErrors('cantidad')}" th:errors="*{cantidad}"></span>
+            </div> 
+            <br/>
+            <div>
+                <label>Proceso</label>
+                <input type="text" name="proceso" th:fiel="*{proceso}"/>
+                <span th:if="${#fields.hasErrors('proceso')}" th:errors="*{proceso}"></span>
+            </div> 
+            <div class="boton">
+                <input type="submit" value="Guardar Orden trabajo" />
+            </div>               
+        </form>
+    </body>
+</html>
